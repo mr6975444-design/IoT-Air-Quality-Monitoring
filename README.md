@@ -144,3 +144,11 @@ The dataset includes:
 ## License
 
 This project is available for educational and demonstration purposes.
+
+## Project Screenshots
+
+### Node-RED Flow
+![Node-RED Flow](screenshots/node-red-flow.png)
+
+### Air Quality Monitoring Dashboard
+![Air Quality Dashboard](screenshots/air-quality-dashboard.png)
