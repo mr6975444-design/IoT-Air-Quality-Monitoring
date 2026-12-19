@@ -1,0 +1,1359 @@
+[
+    {
+        "id": "b2299e9870976426",
+        "type": "tab",
+        "label": "Air Quality Monitoring",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "98bb981f9de11270",
+        "type": "inject",
+        "z": "b2299e9870976426",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 210,
+        "y": 140,
+        "wires": [
+            [
+                "4a5649a6fea379f0"
+            ]
+        ]
+    },
+    {
+        "id": "4a5649a6fea379f0",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Air Quality Sensor Simulator",
+        "func": "\n// Simulated air quality sensor readings\n\nlet data = {\n    pm25: Number((Math.random() * 80 + 10).toFixed(2)),\n    pm10: Number((Math.random() * 120 + 20).toFixed(2)),\n    gas: Math.floor(Math.random() * 400 + 100),\n    temperature: Number((Math.random() * 10 + 25).toFixed(1)),\n    humidity: Number((Math.random() * 30 + 40).toFixed(1)),\n    timestamp: new Date().toISOString()\n};\n\nmsg.payload = data;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 260,
+        "wires": [
+            [
+                "f8532e02a6219953",
+                "7f8e43d14b61abf2",
+                "7984263465a2c00d",
+                "91e3d5a7c5b5076d",
+                "5f03e3eabd1b885a",
+                "715cb9d44f3f258b",
+                "97769dfa8c12fd3b",
+                "e97d602013fadb35",
+                "e6537f39d97f404c",
+                "3c33dcc71f239d59",
+                "6e1723e15f8784e9",
+                "1227136d42aca1f6",
+                "1938c878f785690c",
+                "834daf1926237dab",
+                "e69a3c6399570ea3",
+                "83ccb8849464dace"
+            ]
+        ]
+    },
+    {
+        "id": "f8532e02a6219953",
+        "type": "debug",
+        "z": "b2299e9870976426",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 880,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "764a04af5c87b7a7",
+        "type": "ui-gauge",
+        "z": "b2299e9870976426",
+        "name": "PM2.5",
+        "group": "824bd9d38138da70",
+        "order": 8,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "PM2.5",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "µg/m³",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "150",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 750,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7f8e43d14b61abf2",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Extract PM2.5",
+        "func": "msg.payload = msg.payload.pm25;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 340,
+        "wires": [
+            [
+                "764a04af5c87b7a7"
+            ]
+        ]
+    },
+    {
+        "id": "7984263465a2c00d",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Extract PM10",
+        "func": "msg.payload = msg.payload.pm10;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 420,
+        "wires": [
+            [
+                "0e0731280dccb572"
+            ]
+        ]
+    },
+    {
+        "id": "0e0731280dccb572",
+        "type": "ui-gauge",
+        "z": "b2299e9870976426",
+        "name": "PM10",
+        "group": "824bd9d38138da70",
+        "order": 9,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "PM10",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "µg/m³",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "200",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 750,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3420d81441fb3770",
+        "type": "ui-gauge",
+        "z": "b2299e9870976426",
+        "name": "Temperature ",
+        "group": "824bd9d38138da70",
+        "order": 10,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "Temperature ",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "50",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 770,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "91e3d5a7c5b5076d",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Extract Temperature",
+        "func": "msg.payload = msg.payload.temperature;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 500,
+        "y": 500,
+        "wires": [
+            [
+                "3420d81441fb3770"
+            ]
+        ]
+    },
+    {
+        "id": "27797c7f94affd57",
+        "type": "ui-gauge",
+        "z": "b2299e9870976426",
+        "name": "Humidity",
+        "group": "824bd9d38138da70",
+        "order": 11,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "Humidity",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 760,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5f03e3eabd1b885a",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Extract Humidity",
+        "func": "msg.payload = msg.payload.humidity;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 580,
+        "wires": [
+            [
+                "27797c7f94affd57"
+            ]
+        ]
+    },
+    {
+        "id": "8993cbb1dbda3a22",
+        "type": "ui-gauge",
+        "z": "b2299e9870976426",
+        "name": "Gas",
+        "group": "824bd9d38138da70",
+        "order": 12,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "Gas",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "Raw value",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "500",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 750,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "715cb9d44f3f258b",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Extract Gas",
+        "func": "msg.payload = msg.payload.gas;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 660,
+        "wires": [
+            [
+                "8993cbb1dbda3a22"
+            ]
+        ]
+    },
+    {
+        "id": "97769dfa8c12fd3b",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Air Quality Status",
+        "func": "let pm25 = msg.payload.pm25;\n\nif (pm25 <= 30) {\n    msg.payload = \"🟢 GOOD\";\n} else if (pm25 <= 60) {\n    msg.payload = \"🟡 MODERATE\";\n} else {\n    msg.payload = \"🔴 POOR\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 740,
+        "wires": [
+            [
+                "0c232229a35e9364"
+            ]
+        ]
+    },
+    {
+        "id": "0c232229a35e9364",
+        "type": "ui-text",
+        "z": "b2299e9870976426",
+        "group": "824bd9d38138da70",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "name": "Air Quality Status",
+        "label": "Air Quality Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 790,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "2f4b11fd9998e7c6",
+        "type": "ui-text",
+        "z": "b2299e9870976426",
+        "group": "824bd9d38138da70",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "name": "Last Updated",
+        "label": "Last Updated",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 780,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "e97d602013fadb35",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Extract Timestamp",
+        "func": "msg.payload = msg.payload.timestamp;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 820,
+        "wires": [
+            [
+                "2f4b11fd9998e7c6"
+            ]
+        ]
+    },
+    {
+        "id": "e382b413bfa8a243",
+        "type": "ui-chart",
+        "z": "b2299e9870976426",
+        "group": "824bd9d38138da70",
+        "name": "PM2.5 History",
+        "label": "PM2.5 History",
+        "order": 13,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "PM2.5 (µg/m³)",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "150",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "5",
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 780,
+        "y": 900,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e6537f39d97f404c",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Prepare PM2.5 Chart",
+        "func": "let data = msg.payload;\n\nmsg.topic = \"PM2.5\";\nmsg.payload = {\n    timestamp: new Date().toISOString(),\n    value: data.pm25\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 500,
+        "y": 900,
+        "wires": [
+            [
+                "e382b413bfa8a243"
+            ]
+        ]
+    },
+    {
+        "id": "2e443a8a72c80e27",
+        "type": "ui-chart",
+        "z": "b2299e9870976426",
+        "group": "824bd9d38138da70",
+        "name": "PM10 History",
+        "label": "Line Chart",
+        "order": 14,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "PM10 (µg/m³)",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "200",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "5",
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 780,
+        "y": 980,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3c33dcc71f239d59",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Prepare PM10 Chart",
+        "func": "let data = msg.payload;\n\nmsg.topic = \"PM10\";\nmsg.payload = {\n    timestamp: new Date().toISOString(),\n    value: data.pm10\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 500,
+        "y": 980,
+        "wires": [
+            [
+                "2e443a8a72c80e27"
+            ]
+        ]
+    },
+    {
+        "id": "346d49620f60a667",
+        "type": "ui-chart",
+        "z": "b2299e9870976426",
+        "group": "824bd9d38138da70",
+        "name": "Temperature History",
+        "label": "Line Chart",
+        "order": 15,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Temperature (°C)",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "50",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "5",
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 800,
+        "y": 1060,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6e1723e15f8784e9",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Prepare Temperature Chart",
+        "func": "let data = msg.payload;\n\nmsg.topic = \"Temperature\";\nmsg.payload = {\n    timestamp: new Date().toISOString(),\n    value: data.temperature\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 1060,
+        "wires": [
+            [
+                "346d49620f60a667"
+            ]
+        ]
+    },
+    {
+        "id": "399ac7248a08bfcb",
+        "type": "ui-chart",
+        "z": "b2299e9870976426",
+        "group": "824bd9d38138da70",
+        "name": "Humidity History",
+        "label": "Line chart",
+        "order": 16,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Humidity (%)",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "100",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "5",
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 790,
+        "y": 1140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1938c878f785690c",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Prepare Humidity Chart",
+        "func": "let data = msg.payload;\n\nmsg.topic = \"Humidity\";\nmsg.payload = {\n    timestamp: new Date().toISOString(),\n    value: data.humidity\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 1140,
+        "wires": [
+            [
+                "399ac7248a08bfcb"
+            ]
+        ]
+    },
+    {
+        "id": "0dfd05d3028792f7",
+        "type": "ui-chart",
+        "z": "b2299e9870976426",
+        "group": "824bd9d38138da70",
+        "name": "Gas History",
+        "label": "Line chart",
+        "order": 17,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Gas (Raw Value)",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "500",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "5",
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 770,
+        "y": 1220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1227136d42aca1f6",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Prepare Gas Chart",
+        "func": "let data = msg.payload;\n\nmsg.topic = \"Gas\";\nmsg.payload = {\n    timestamp: new Date().toISOString(),\n    value: data.gas\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 1220,
+        "wires": [
+            [
+                "0dfd05d3028792f7"
+            ]
+        ]
+    },
+    {
+        "id": "834daf1926237dab",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Air Quality Alert",
+        "func": "let pm25 = msg.payload.pm25;\n\nif (pm25 > 60) {\n    msg.payload = \"⚠️ ALERT: PM2.5 level is high!\";\n} else {\n    msg.payload = \"Normal: PM2.5 level is within the demo threshold.\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 1300,
+        "wires": [
+            [
+                "3ac51d0593924f32"
+            ]
+        ]
+    },
+    {
+        "id": "3ac51d0593924f32",
+        "type": "ui-text",
+        "z": "b2299e9870976426",
+        "group": "824bd9d38138da70",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "name": "Air Quality Alert Display",
+        "label": "Air Quality Alert",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 810,
+        "y": 1300,
+        "wires": []
+    },
+    {
+        "id": "bf04d13fcf5dad8f",
+        "type": "file",
+        "z": "b2299e9870976426",
+        "name": "Save Air Quality CSV",
+        "filename": "/Users/meghana/air_quality_data.csv",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": false,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 800,
+        "y": 1380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e69a3c6399570ea3",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Convert to CSV",
+        "func": "let data = msg.payload;\n\nmsg.payload =\n    data.timestamp + \",\" +\n    data.pm25 + \",\" +\n    data.pm10 + \",\" +\n    data.temperature + \",\" +\n    data.humidity + \",\" +\n    data.gas;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 1380,
+        "wires": [
+            [
+                "bf04d13fcf5dad8f"
+            ]
+        ]
+    },
+    {
+        "id": "83ccb8849464dace",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Air Quality Data Analysis",
+        "func": "let data = msg.payload;\n\n// Store the latest 12 readings\nlet readings = context.get(\"readings\") || [];\n\nreadings.push(data);\n\nif (readings.length > 12) {\n    readings.shift();\n}\n\ncontext.set(\"readings\", readings);\n\n// Calculate average PM2.5\nlet avgPM25 = readings.reduce((sum, r) => sum + r.pm25, 0) / readings.length;\n\n// Calculate average PM10\nlet avgPM10 = readings.reduce((sum, r) => sum + r.pm10, 0) / readings.length;\n\n// Find maximum and minimum PM2.5\nlet maxPM25 = Math.max(...readings.map(r => r.pm25));\nlet minPM25 = Math.min(...readings.map(r => r.pm25));\n\nmsg.payload = {\n    averagePM25: Number(avgPM25.toFixed(2)),\n    averagePM10: Number(avgPM10.toFixed(2)),\n    maximumPM25: maxPM25,\n    minimumPM25: minPM25,\n    readingsCount: readings.length\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 1460,
+        "wires": [
+            [
+                "41aed786a54329f0",
+                "ed48f28653945277",
+                "0e724ef4633dc3c5",
+                "6c660ca4d3bd33af",
+                "cf8643d91d61310f"
+            ]
+        ]
+    },
+    {
+        "id": "41aed786a54329f0",
+        "type": "debug",
+        "z": "b2299e9870976426",
+        "name": "debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 750,
+        "y": 1460,
+        "wires": []
+    },
+    {
+        "id": "a7c5d510071b8505",
+        "type": "ui-text",
+        "z": "b2299e9870976426",
+        "group": "824bd9d38138da70",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "Average PM2.5",
+        "label": "Average PM2.5",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 780,
+        "y": 1540,
+        "wires": []
+    },
+    {
+        "id": "ed48f28653945277",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Extract Average PM2.5",
+        "func": "msg.payload = msg.payload.averagePM25;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 1540,
+        "wires": [
+            [
+                "a7c5d510071b8505"
+            ]
+        ]
+    },
+    {
+        "id": "45bc710fd3a03dc8",
+        "type": "ui-text",
+        "z": "b2299e9870976426",
+        "group": "824bd9d38138da70",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "Average PM10",
+        "label": "Average PM10",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 780,
+        "y": 1620,
+        "wires": []
+    },
+    {
+        "id": "0e724ef4633dc3c5",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Extract Average PM10",
+        "func": "msg.payload = msg.payload.averagePM10;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 500,
+        "y": 1620,
+        "wires": [
+            [
+                "45bc710fd3a03dc8"
+            ]
+        ]
+    },
+    {
+        "id": "6413dd6b109436f7",
+        "type": "ui-text",
+        "z": "b2299e9870976426",
+        "group": "824bd9d38138da70",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "Maximum PM2.5",
+        "label": "Maximum PM2.5",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 790,
+        "y": 1700,
+        "wires": []
+    },
+    {
+        "id": "6c660ca4d3bd33af",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Extract Maximum PM2.5",
+        "func": "msg.payload = msg.payload.maximumPM25;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 1700,
+        "wires": [
+            [
+                "6413dd6b109436f7"
+            ]
+        ]
+    },
+    {
+        "id": "d2f5fc4fd652bcc8",
+        "type": "ui-text",
+        "z": "b2299e9870976426",
+        "group": "824bd9d38138da70",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "Minimum PM2.5",
+        "label": "Minimum PM2.5",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 780,
+        "y": 1780,
+        "wires": []
+    },
+    {
+        "id": "cf8643d91d61310f",
+        "type": "function",
+        "z": "b2299e9870976426",
+        "name": "Extract Minimum PM2.5",
+        "func": "msg.payload = msg.payload.minimumPM25;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 1780,
+        "wires": [
+            [
+                "d2f5fc4fd652bcc8"
+            ]
+        ]
+    },
+    {
+        "id": "824bd9d38138da70",
+        "type": "ui-group",
+        "name": "Air Quality Readings",
+        "page": "a72588749bbe158d",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "a72588749bbe158d",
+        "type": "ui-page",
+        "name": "Air Quality Monitoring",
+        "ui": "51a205ae0f787690",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "ee3e19e676dab050",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "51a205ae0f787690",
+        "type": "ui-base",
+        "name": "",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false,
+        "allowDebugView": true
+    },
+    {
+        "id": "ee3e19e676dab050",
+        "type": "ui-theme",
+        "name": "Vehicle Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "95c05979153d1422",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.40.1"
+        }
+    }
+]
